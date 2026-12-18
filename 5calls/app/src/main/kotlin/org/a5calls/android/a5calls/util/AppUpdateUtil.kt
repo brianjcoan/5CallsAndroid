@@ -112,8 +112,8 @@ class AppUpdateUtil(
 
     @VisibleForTesting
     fun suppressUpdatePrompt(availableVersionCode: Int): Boolean {
-        val storedMinutes = accountManager.getAppUpdateVersionPrompted(activity)
-        return storedMinutes == availableVersionCode
+        val storedAppUpdateVersionPrompted = accountManager.getAppUpdateVersionPrompted(activity)
+        return storedAppUpdateVersionPrompted == availableVersionCode
     }
 
     @VisibleForTesting
@@ -160,8 +160,8 @@ class AppUpdateUtil(
     }
 
     @VisibleForTesting
-    fun recordUpdatePrompt(availableVersionCode: Int) {
-        accountManager.setAppUpdateVersionPrompted(activity, availableVersionCode)
+    fun recordUpdatePrompt(appUpdateVersionPrompted: Int) {
+        accountManager.setAppUpdateVersionPrompted(activity, appUpdateVersionPrompted)
     }
 
     // This is only useful for faking FLEXIBLE flow
